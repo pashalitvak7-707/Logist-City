@@ -141,3 +141,12 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Данные локального контура (создаются npm run db:reset)
+data/
+
+# Профили соответствия с реквизитами доступа
+config/profiles/*.json
+
+# Пример конфигурации должен быть в репозитории
+!.env.example

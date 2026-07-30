@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  СИНТЕТИЧЕСКИЙ ПРИМЕР ответа <адрес>/$metadata стандартного интерфейса OData
+  1С:Предприятия 8. Составлен вручную для демонстрации утилиты обследования без
+  доступа к контуру Заказчика и НЕ является выгрузкой из реальной базы.
+
+  Состав приближён к типовой «Управление торговлей 11» и намеренно неполон:
+  часть реквизитов, которых требует ТЗ п. 22.3 (требования по хранению,
+  нормативный срок поставки, минимальная партия), здесь отсутствует — так же,
+  как их обычно нет в коробочной конфигурации. Обследование должно честно
+  показать эти пробелы.
+
+  Проверка:
+    npm run probe -- --file docs/samples/metadata-example.xml
+-->
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+  <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+                     m:DataServiceVersion="3.0" m:MaxDataServiceVersion="3.0">
+    <Schema Namespace="StandardODATA" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+
+      <EntityType Name="Catalog_Номенклатура">
+        <Key><PropertyRef Name="Ref_Key"/></Key>
+        <Property Name="Ref_Key" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DataVersion" Type="Edm.String"/>
+        <Property Name="DeletionMark" Type="Edm.Boolean"/>
+        <Property Name="Parent_Key" Type="Edm.Guid"/>
+        <Property Name="IsFolder" Type="Edm.Boolean"/>
+        <Property Name="Code" Type="Edm.String" MaxLength="11"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+        <Property Name="НаименованиеПолное" Type="Edm.String" MaxLength="250"/>
+        <Property Name="Артикул" Type="Edm.String" MaxLength="25"/>
+        <Property Name="ВидНоменклатуры_Key" Type="Edm.Guid"/>
+        <Property Name="ЕдиницаИзмерения" Type="Edm.String"/>
+        <Property Name="Производитель" Type="Edm.String" MaxLength="150"/>
+        <Property Name="ТорговаяМарка" Type="Edm.String"/>
+        <Property Name="Вес" Type="Edm.Double"/>
+        <Property Name="Комментарий" Type="Edm.String"/>
+        <Property Name="Услуга" Type="Edm.Boolean"/>
+      </EntityType>
+
+      <EntityType Name="Catalog_Склады">
+        <Key><PropertyRef Name="Ref_Key"/></Key>
+        <Property Name="Ref_Key" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DeletionMark" Type="Edm.Boolean"/>
+        <Property Name="IsFolder" Type="Edm.Boolean"/>
+        <Property Name="Code" Type="Edm.String" MaxLength="11"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+        <Property Name="Адрес" Type="Edm.String"/>
+        <Property Name="ТипСклада" Type="Edm.String"/>
+      </EntityType>
+
+      <EntityType Name="Catalog_ВидыНоменклатуры">
+        <Key><PropertyRef Name="Ref_Key"/></Key>
+        <Property Name="Ref_Key" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Parent_Key" Type="Edm.Guid"/>
+        <Property Name="IsFolder" Type="Edm.Boolean"/>
+        <Property Name="Code" Type="Edm.String"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+      </EntityType>
+
+      <EntityType Name="AccumulationRegister_ТоварыНаСкладах_RecordType">
+        <Property Name="Recorder" Type="Edm.String"/>
+        <Property Name="Period" Type="Edm.DateTime"/>
+        <Property Name="Номенклатура_Key" Type="Edm.Guid"/>
+        <Property Name="Склад_Key" Type="Edm.Guid"/>
+        <Property Name="ВНаличии" Type="Edm.Double"/>
+      </EntityType>
+
+      <EntityType Name="Document_ЗаказПоставщику">
+        <Key><PropertyRef Name="Ref_Key"/></Key>
+        <Property Name="Ref_Key" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Number" Type="Edm.String" MaxLength="11"/>
+        <Property Name="Date" Type="Edm.DateTime"/>
+        <Property Name="Posted" Type="Edm.Boolean"/>
+        <Property Name="Склад_Key" Type="Edm.Guid"/>
+        <Property Name="Партнер" Type="Edm.String"/>
+        <Property Name="ДатаПоступления" Type="Edm.DateTime"/>
+        <Property Name="ЗакрытЗаказ" Type="Edm.Boolean"/>
+        <Property Name="Комментарий" Type="Edm.String"/>
+        <NavigationProperty Name="Товары"/>
+      </EntityType>
+
+      <EntityType Name="Catalog_Партнеры">
+        <Key><PropertyRef Name="Ref_Key"/></Key>
+        <Property Name="Ref_Key" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Code" Type="Edm.String"/>
+        <Property Name="Description" Type="Edm.String"/>
+        <Property Name="ИНН" Type="Edm.String"/>
+      </EntityType>
+
+      <EntityContainer Name="StandardODATA" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="Catalog_Номенклатура" EntityType="StandardODATA.Catalog_Номенклатура"/>
+        <EntitySet Name="Catalog_Склады" EntityType="StandardODATA.Catalog_Склады"/>
+        <EntitySet Name="Catalog_ВидыНоменклатуры" EntityType="StandardODATA.Catalog_ВидыНоменклатуры"/>
+        <EntitySet Name="Catalog_Партнеры" EntityType="StandardODATA.Catalog_Партнеры"/>
+        <EntitySet Name="AccumulationRegister_ТоварыНаСкладах"
+                   EntityType="StandardODATA.AccumulationRegister_ТоварыНаСкладах_RecordType"/>
+        <EntitySet Name="Document_ЗаказПоставщику" EntityType="StandardODATA.Document_ЗаказПоставщику"/>
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

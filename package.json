@@ -1,0 +1,25 @@
+{
+  "name": "logist-city-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Логист Сити — цифровая B2B-платформа: каталог ТМЦ, складской модуль «Витрина ТМЦ», заявки и интеграция с 1С",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run db:reset",
+    "db:reset": "npm run -w @logist-city/server db:reset",
+    "dev": "concurrently -n server,web -c green,cyan \"npm run -w @logist-city/server dev\" \"npm run -w @logist-city/web dev\"",
+    "build": "npm run -w @logist-city/server build && npm run -w @logist-city/web build",
+    "start": "npm run -w @logist-city/server start",
+    "test": "npm run -w @logist-city/server test",
+    "probe": "npm run -w @logist-city/server probe --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
